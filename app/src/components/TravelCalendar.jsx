@@ -3,58 +3,21 @@ import dayGridPlugin from '@fullcalendar/daygrid'
 import timeGridPlugin from '@fullcalendar/timegrid'
 import listPlugin from '@fullcalendar/list'
 import interactionPlugin from '@fullcalendar/interaction'
-import { useState } from 'react'
-
-const initialEvents = [
-  {
-    id: '1',
-    title: 'Sunrise — Mesa Arch',
-    start: '2026-04-03T05:45:00',
-    color: '#D6BD98',
-    textColor: '#1A3636',
-    extendedProps: { type: 'shoot', notes: 'Arrive 30 min early for setup. Bring the 16-35mm wide angle.', location: 'Mesa Arch, Canyonlands NP' },
-  },
-  {
-    id: '2',
-    title: 'Golden Hour — Dead Horse Pt',
-    start: '2026-04-03T18:00:00',
-    color: '#677D6A',
-    extendedProps: { type: 'shoot', notes: 'Canyon rim shots. Wind can be brutal — bring weighted bag.', location: 'Dead Horse Point State Park, UT' },
-  },
-  {
-    id: '3',
-    title: 'Milky Way Shoot',
-    start: '2026-04-03T21:00:00',
-    color: '#40534C',
-    extendedProps: { type: 'shoot', notes: 'New moon — exceptional conditions. ISO 3200, 20s exposure.', location: 'Canyonlands, remote site' },
-  },
-  {
-    id: '4',
-    title: '✈ Fly to Alaska',
-    start: '2026-06-12',
-    color: '#1A3636',
-    extendedProps: { type: 'travel', notes: 'SLC → ANC, departs 7:15 AM. Pack carry-on only.', location: 'Salt Lake City → Anchorage' },
-  },
-  {
-    id: '5',
-    title: 'Denali Wilderness',
-    start: '2026-06-13',
-    end: '2026-06-18',
-    color: '#677D6A',
-    extendedProps: { type: 'trip', notes: 'Base camp at Wonder Lake. Permit #DEN-2026-441.', location: 'Denali National Park, Alaska' },
-  },
-  {
-    id: '6',
-    title: 'Canyonlands Trip',
-    start: '2026-04-01',
-    end: '2026-04-08',
-    color: '#D6BD98',
-    textColor: '#1A3636',
-    extendedProps: { type: 'trip', notes: 'Full week in canyon country. Base at Moab.', location: 'Moab / Canyonlands, Utah' },
-  },
-]
+import { useEffect, useState } from 'react'
+import { api } from '../api'
 
 const TYPE_LABELS = { trip: 'Multi-day Trip', shoot: 'Photo Shoot', travel: 'Travel Day' }
+
+function toFullCalendarEvent(item) {
+  return {
+    id: item.id,
+    title: item.title,
+    start: item.start,
+    end: item.end || undefined,
+    color: item.color || '#d98c2b',
+    extendedProps: { type: item.type, notes: item.notes, location: item.location, visibility: item.visibility },
+  }
+}
 
 function formatDate(str) {
   if (!str) return ''
@@ -129,33 +92,41 @@ function EventPanel({ event, onClose, onDelete }) {
   )
 }
 
-export default function TravelCalendar() {
-  const [events, setEvents] = useState(initialEvents)
+export default function TravelCalendar({ tripId }) {
+  const [events, setEvents] = useState([])
   const [selected, setSelected] = useState(null)
 
-  function handleDateClick(info) {
+  useEffect(() => {
+    api.list(tripId, 'events').then(items => setEvents(items.map(toFullCalendarEvent)))
+  }, [tripId])
+
+  async function handleDateClick(info) {
     const title = prompt('Add event:')
     if (!title) return
-    setEvents(prev => [
-      ...prev,
-      { id: String(Date.now()), title, start: info.dateStr, color: '#677D6A', extendedProps: { type: 'trip' } },
-    ])
+    const shared = confirm('Share this with everyone on the trip? (Cancel = only you see it)')
+    const created = await api.create(tripId, 'events', {
+      title,
+      start: info.dateStr,
+      type: 'trip',
+      visibility: shared ? 'shared' : 'private',
+    })
+    setEvents(prev => [...prev, toFullCalendarEvent(created)])
   }
 
   function handleEventClick(info) {
     setSelected(info.event)
   }
 
-  function handleEventDrop(info) {
+  async function handleEventDrop(info) {
+    const { id, startStr, endStr } = info.event
+    await api.update('events', id, { start: startStr, end: endStr || null })
     setEvents(prev =>
-      prev.map(e => e.id === info.event.id
-        ? { ...e, start: info.event.startStr, end: info.event.endStr || undefined }
-        : e
-      )
+      prev.map(e => e.id === id ? { ...e, start: startStr, end: endStr || undefined } : e)
     )
   }
 
-  function handleDelete(event) {
+  async function handleDelete(event) {
+    await api.remove('events', event.id)
     setEvents(prev => prev.filter(e => e.id !== event.id))
     setSelected(null)
   }

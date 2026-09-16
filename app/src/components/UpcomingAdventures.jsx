@@ -1,6 +1,8 @@
+const base = import.meta.env.BASE_URL
+
 const destinations = [
-  { name: 'Canyonlands', date: 'Apr 18, 2026', img: '/images/destinations/canyonlands.JPG' },
-  { name: 'Alaska',      date: 'Jun 12, 2026', img: '/images/destinations/alaska.jpg' },
+  { name: 'Canyonlands', date: 'Apr 18, 2026', img: `${base}images/destinations/canyonlands.JPG` },
+  { name: 'Alaska',      date: 'Jun 12, 2026', img: `${base}images/destinations/alaska.jpg` },
 ]
 
 export default function UpcomingAdventures() {

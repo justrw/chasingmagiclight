@@ -27,8 +27,8 @@ export default function TripProgress({ destination = 'Canyonlands, Utah', daysLe
         </div>
         <div className="trip-ring">
           <svg width="80" height="80" viewBox="0 0 80 80">
-            <circle cx="40" cy="40" r="32" fill="none" stroke="#EAE4D8" strokeWidth="6"/>
-            <circle cx="40" cy="40" r="32" fill="none" stroke="#677D6A" strokeWidth="6"
+            <circle cx="40" cy="40" r="32" fill="none" stroke="#332d26" strokeWidth="6"/>
+            <circle cx="40" cy="40" r="32" fill="none" stroke="#f2b23d" strokeWidth="6"
               strokeDasharray={CIRCUMFERENCE}
               strokeDashoffset={offset}
               strokeLinecap="round"
@@ -36,8 +36,8 @@ export default function TripProgress({ destination = 'Canyonlands, Utah', daysLe
               style={{ transition: 'stroke-dashoffset 0.8s ease' }}
             />
             <text x="40" y="37" textAnchor="middle" fontSize="15" fontWeight="600"
-              fill="#1A3636" fontFamily="Cormorant Garamond,serif">{pct}%</text>
-            <text x="40" y="50" textAnchor="middle" fontSize="7.5" fill="#7a7570"
+              fill="#eef1f6" fontFamily="Cormorant Garamond,serif">{pct}%</text>
+            <text x="40" y="50" textAnchor="middle" fontSize="7.5" fill="#a39a8c"
               fontFamily="Jost,sans-serif" letterSpacing="0.05em">DONE</text>
           </svg>
         </div>

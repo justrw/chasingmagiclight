@@ -1,14 +1,16 @@
+const base = import.meta.env.BASE_URL
+
 const entries = [
   {
     title: 'Canyonlands at Dawn',
     date: 'Apr 1, 2026',
-    img: '/images/destinations/canyonlands.JPG',
+    img: `${base}images/destinations/canyonlands.JPG`,
     excerpt: 'The canyon walls turned copper as the first light crept over the mesa edge...',
   },
   {
     title: 'Alaska Wilderness',
     date: 'Jun 12, 2026',
-    img: '/images/destinations/alaska.jpg',
+    img: `${base}images/destinations/alaska.jpg`,
     excerpt: 'Three days without seeing another soul, the glacier moving imperceptibly...',
   },
   null,

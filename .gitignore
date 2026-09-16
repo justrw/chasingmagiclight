@@ -3,3 +3,7 @@ dist/
 .vite/
 *.local
 .DS_Store
+
+# Grav CMS install (~6.5k files: core, vendor, cache, plugins). Not
+# versioned here — see CLAUDE.md for the /var/www/cml layout.
+/grav/
