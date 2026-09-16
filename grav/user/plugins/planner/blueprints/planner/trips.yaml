@@ -1,0 +1,62 @@
+title: Trips
+description: A photography trip that a group of users plans together.
+type: flex-objects
+
+config:
+  admin:
+    menu:
+      list:
+        route: '/trips'
+        title: Trips
+        icon: fa-suitcase
+        authorize: ['admin.super']
+        priority: 1
+    permissions:
+      admin.trips:
+        type: crudpl
+        label: Trips
+  data:
+    object: 'Grav\Common\Flex\Types\Generic\GenericObject'
+    collection: 'Grav\Common\Flex\Types\Generic\GenericCollection'
+    index: 'Grav\Common\Flex\Types\Generic\GenericIndex'
+    storage:
+      class: 'Grav\Framework\Flex\Storage\FolderStorage'
+      options:
+        formatter:
+          class: 'Grav\Framework\File\Formatter\YamlFormatter'
+        folder: 'user-data://planner/trips'
+
+form:
+  validation: loose
+  fields:
+    title:
+      type: text
+      label: Title
+      validate: { required: true }
+    destination:
+      type: text
+      label: Destination
+    start_date:
+      type: date
+      label: Start Date
+    end_date:
+      type: date
+      label: End Date
+    owner:
+      type: text
+      label: Owner (username)
+      validate: { required: true }
+    members:
+      type: list
+      label: Members
+      fields:
+        .username:
+          type: text
+          label: Username
+        .role:
+          type: select
+          label: Role
+          options:
+            owner: Owner
+            editor: Editor
+            viewer: Viewer

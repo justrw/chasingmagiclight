@@ -6,7 +6,7 @@ export default function JournalTitle() {
       </div>
       <div className="title-text">
         <h1>Chasing Magic Light</h1>
-        <p>Travel Journal &amp; Photography</p>
+        <p>Photography Trip Planning</p>
       </div>
       <div className="title-stamp">
         <div className="stamp-inner">

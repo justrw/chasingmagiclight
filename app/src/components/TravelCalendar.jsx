@@ -5,6 +5,7 @@ import listPlugin from '@fullcalendar/list'
 import interactionPlugin from '@fullcalendar/interaction'
 import { useEffect, useState } from 'react'
 import { api } from '../api'
+import { fetchDailyForecast, weatherIcon, toDateKey, formatTime } from '../weather'
 
 const TYPE_LABELS = { trip: 'Multi-day Trip', shoot: 'Photo Shoot', travel: 'Travel Day' }
 
@@ -92,13 +93,47 @@ function EventPanel({ event, onClose, onDelete }) {
   )
 }
 
-export default function TravelCalendar({ tripId }) {
+export default function TravelCalendar({ tripId, refreshKey, weatherLocation }) {
   const [events, setEvents] = useState([])
   const [selected, setSelected] = useState(null)
+  const [weather, setWeather] = useState({})
 
   useEffect(() => {
     api.list(tripId, 'events').then(items => setEvents(items.map(toFullCalendarEvent)))
-  }, [tripId])
+  }, [tripId, refreshKey])
+
+  useEffect(() => {
+    if (!weatherLocation) {
+      setWeather({})
+      return
+    }
+    let cancelled = false
+    fetchDailyForecast(weatherLocation.lat, weatherLocation.lng)
+      .then(days => { if (!cancelled) setWeather(days) })
+      .catch(() => { if (!cancelled) setWeather({}) })
+    return () => { cancelled = true }
+  }, [weatherLocation?.lat, weatherLocation?.lng])
+
+  function renderDayCell(arg) {
+    const day = weather[toDateKey(arg.date)]
+    return (
+      <div className="calendar-day-cell">
+        <span className="fc-daygrid-day-number">{arg.dayNumberText}</span>
+        {day && (
+          <div className="calendar-weather" title={`High ${Math.round(day.max)}° / Low ${Math.round(day.min)}°`}>
+            <span>{weatherIcon(day.code)}</span>
+            <span className="calendar-weather-temp">{Math.round(day.max)}°</span>
+          </div>
+        )}
+        {day && (
+          <div className="calendar-sun" title={`Sunrise ${formatTime(day.sunrise)} · Sunset ${formatTime(day.sunset)}`}>
+            <span>🌅{formatTime(day.sunrise)}</span>
+            <span>🌇{formatTime(day.sunset)}</span>
+          </div>
+        )}
+      </div>
+    )
+  }
 
   async function handleDateClick(info) {
     const title = prompt('Add event:')
@@ -117,7 +152,7 @@ export default function TravelCalendar({ tripId }) {
     setSelected(info.event)
   }
 
-  async function handleEventDrop(info) {
+  async function handleEventChange(info) {
     const { id, startStr, endStr } = info.event
     await api.update('events', id, { start: startStr, end: endStr || null })
     setEvents(prev =>
@@ -132,7 +167,7 @@ export default function TravelCalendar({ tripId }) {
   }
 
   return (
-    <div className="card card-calendar">
+    <div className="card card-calendar" id="section-calendar">
       <div className="card-header">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
           <rect x="3" y="4" width="18" height="18" rx="2"/>
@@ -153,11 +188,13 @@ export default function TravelCalendar({ tripId }) {
           right: 'dayGridMonth,timeGridWeek,listMonth',
         }}
         events={events}
+        dayCellContent={renderDayCell}
         editable
         selectable
         dateClick={handleDateClick}
         eventClick={handleEventClick}
-        eventDrop={handleEventDrop}
+        eventDrop={handleEventChange}
+        eventResize={handleEventChange}
         height="auto"
         buttonText={{ today: 'Today', month: 'Month', week: 'Week', list: 'List' }}
       />

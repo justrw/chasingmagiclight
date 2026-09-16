@@ -1,0 +1,53 @@
+title: Shot List
+description: Planned shots with a location and short description.
+type: flex-objects
+
+config:
+  admin:
+    menu:
+      list:
+        route: '/planner-shots'
+        title: Shot List
+        icon: fa-camera
+        authorize: ['admin.super']
+        priority: 0
+    permissions:
+      admin.planner-shots:
+        type: crudpl
+        label: Shot List
+  data:
+    object: 'Grav\Common\Flex\Types\Generic\GenericObject'
+    collection: 'Grav\Common\Flex\Types\Generic\GenericCollection'
+    index: 'Grav\Common\Flex\Types\Generic\GenericIndex'
+    storage:
+      class: 'Grav\Framework\Flex\Storage\FolderStorage'
+      options:
+        formatter:
+          class: 'Grav\Framework\File\Formatter\YamlFormatter'
+        folder: 'user-data://planner/shots'
+
+form:
+  validation: loose
+  fields:
+    trip:
+      type: text
+      label: Trip ID
+      validate: { required: true }
+    owner:
+      type: text
+      label: Owner (username)
+      validate: { required: true }
+    visibility:
+      type: select
+      label: Visibility
+      default: private
+      options:
+        private: Private
+        shared: Shared
+    location:
+      type: text
+      label: Location
+      validate: { required: true }
+    description:
+      type: text
+      label: Short description

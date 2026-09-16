@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chasing Magic Light — Plan Better. See More. Go Further.</title>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com">
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+<style>
+  :root {
+    --gold: #f2b23d;
+    --gold-deep: #d98c2b;
+    --ink: #eef1f6;
+    --ink-dim: #c7cdd8;
+    --panel: rgba(20, 18, 16, 0.46);
+    --panel-strong: rgba(16, 14, 12, 0.6);
+    --border: rgba(255, 255, 255, 0.14);
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    height: 100%;
+    margin: 0;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: clamp(0.75rem, 2.4vh, 1.75rem);
+    padding: clamp(1.1rem, 2.4vh, 1.9rem) clamp(1.25rem, 3vw, 3rem);
+    background-image: url("{{ url('theme://images/co_moutain00.jpg') }}");
+    background-size: cover;
+    background-position: center 62%;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(8, 8, 10, 0.62) 0%, rgba(8, 8, 10, 0.18) 30%, rgba(8, 8, 10, 0.22) 55%, rgba(8, 8, 10, 0.7) 100%);
+    pointer-events: none;
+  }
+
+  .hero > * { position: relative; z-index: 1; }
+
+  /* ---------- Header ---------- */
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+
+  .brand svg {
+    width: 34px;
+    height: 34px;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .brand-name {
+    font-size: 0.92rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    line-height: 1.35;
+    text-transform: uppercase;
+  }
+
+  nav {
+    display: flex;
+    gap: clamp(1.25rem, 3vw, 2.5rem);
+  }
+
+  nav a {
+    color: var(--ink-dim);
+    text-decoration: none;
+    font-size: 0.9rem;
+    letter-spacing: 0.02em;
+    transition: color 0.2s ease;
+  }
+
+  nav a:hover { color: var(--ink); }
+
+  .socials {
+    display: flex;
+    gap: 0.6rem;
+  }
+
+  .socials a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+  }
+
+  .socials a:hover {
+    color: var(--gold);
+    border-color: var(--gold);
+    background: rgba(242, 178, 61, 0.08);
+  }
+
+  /* ---------- Hero main ---------- */
+  .hero-main {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(0.6rem, 1.6vh, 1rem);
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .hero-main > * {
+    max-width: 100%;
+  }
+
+  h1 {
+    margin: 0;
+    font-weight: 600;
+    font-size: clamp(2.1rem, 5.6vw, 4.2rem);
+    letter-spacing: -0.01em;
+  }
+
+  h1 .gold { color: var(--gold); }
+
+  .subhead {
+    margin: 0;
+    font-size: clamp(0.7rem, 1.1vw, 0.85rem);
+    letter-spacing: 0.32em;
+    color: var(--ink-dim);
+    text-transform: uppercase;
+  }
+
+  .search-bar {
+    margin-top: clamp(0.5rem, 1.6vh, 1.1rem);
+    width: min(680px, 92vw);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem 0.6rem 0.5rem 1.2rem;
+    background: var(--panel-strong);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  }
+
+  .search-bar i { color: var(--ink-dim); width: 18px; height: 18px; flex-shrink: 0; }
+
+  .search-bar input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    outline: none;
+    color: var(--ink);
+    font-size: 0.95rem;
+    min-width: 0;
+  }
+
+  .search-bar input::placeholder { color: var(--ink-dim); }
+
+  .plan-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    background: linear-gradient(135deg, var(--gold), var(--gold-deep));
+    color: #241a08;
+    font-weight: 700;
+    font-size: 0.88rem;
+    padding: 0.65rem 1.15rem;
+    border-radius: 999px;
+    white-space: nowrap;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .plan-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(242, 178, 61, 0.35); }
+  .plan-btn i { width: 16px; height: 16px; }
+
+  .chips {
+    margin-top: clamp(0.4rem, 1.2vh, 0.75rem);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    max-width: 90vw;
+  }
+
+  .chip {
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--ink-dim);
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+    transition: all 0.2s ease;
+  }
+
+  .chip:hover { color: var(--ink); border-color: rgba(255,255,255,0.3); }
+
+  .chip.active {
+    background: rgba(242, 178, 61, 0.16);
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  /* ---------- Feature cards ---------- */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.9rem, 1.8vw, 1.5rem);
+    max-width: 1180px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .card {
+    position: relative;
+    background: var(--panel);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: clamp(1rem, 1.8vh, 1.4rem) clamp(1.1rem, 1.6vw, 1.4rem);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+
+  .card-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(242, 178, 61, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .card-icon i { width: 18px; height: 18px; }
+
+  .circle-arrow {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .circle-arrow:hover { border-color: var(--gold); color: var(--gold); }
+  .circle-arrow i { width: 14px; height: 14px; }
+
+  .card h3 {
+    margin: 0;
+    font-size: 1.02rem;
+    font-weight: 600;
+  }
+
+  .card p {
+    margin: 0;
+    color: var(--ink-dim);
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  /* route graphic for Planning App card */
+  .route {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .route svg { width: 100%; height: 28px; }
+
+  /* event preview row */
+  .event {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .event-date {
+    text-align: center;
+    line-height: 1.05;
+    flex-shrink: 0;
+  }
+
+  .event-date .mon {
+    display: block;
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+  }
+
+  .event-date .day {
+    display: block;
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+
+  .event-thumb {
+    width: 40px;
+    height: 40px;
+    border-radius: 6px;
+    background-image: url("{{ url('theme://images/co_moutain00.jpg') }}");
+    background-size: 200% auto;
+    background-position: 50% 70%;
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+  }
+
+  .event-info { min-width: 0; }
+
+  .event-info .name {
+    font-size: 0.82rem;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .event-info .meta {
+    font-size: 0.72rem;
+    color: var(--ink-dim);
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .event-info .meta i { width: 11px; height: 11px; }
+
+  /* group chat avatars */
+  .avatars {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+  }
+
+  .avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #4a4237, #2a251f);
+    border: 2px solid rgba(20, 18, 16, 0.8);
+    outline: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink-dim);
+    margin-left: -10px;
+    flex-shrink: 0;
+  }
+
+  .avatar:first-child { margin-left: 0; }
+  .avatar i { width: 14px; height: 14px; }
+
+  .avatar.more {
+    background: var(--panel-strong);
+    color: var(--gold);
+    font-size: 0.66rem;
+    font-weight: 700;
+  }
+
+  /* ---------- Tagline ---------- */
+  .tagline {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.9rem;
+    font-size: clamp(0.62rem, 1vw, 0.72rem);
+    letter-spacing: 0.22em;
+    color: var(--ink-dim);
+    text-transform: uppercase;
+  }
+
+  .tagline .rule {
+    width: clamp(24px, 4vw, 48px);
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.7;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 900px) {
+    nav { display: none; }
+
+    .cards {
+      grid-template-columns: 1fr;
+    }
+
+    .hero {
+      min-height: 100dvh;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .search-bar { flex-wrap: wrap; border-radius: 20px; padding: 0.7rem; }
+    .search-bar input { width: 100%; order: 1; padding: 0.3rem 0.2rem; }
+    .plan-btn { order: 2; margin-left: auto; }
+    .brand-name { font-size: 0.7rem; letter-spacing: 0.1em; }
+    .brand svg { width: 26px; height: 26px; }
+    .socials a { width: 28px; height: 28px; font-size: 0.72rem; }
+    .socials { gap: 0.4rem; }
+    .subhead { letter-spacing: 0.18em; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 19h18L14.5 8 11 13.5 8.5 10 3 19Z"/>
+      </svg>
+      <span class="brand-name">Chasing<br>Magic Light</span>
+    </div>
+
+    <nav>
+      <a href="#plan">Plan</a>
+      <a href="#events">Events</a>
+      <a href="#community">Community</a>
+    </nav>
+
+    <div class="socials">
+      <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+      <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+      <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+    </div>
+  </header>
+
+  <div class="hero-main">
+    <h1>Chase the <span class="gold">Light</span></h1>
+    <p class="subhead">Plan Better. See More. Go Further.</p>
+
+    <form class="search-bar" onsubmit="return false;">
+      <i data-lucide="search"></i>
+      <input type="text" placeholder="Where would you like to chase the light?">
+      <a href="/app" class="plan-btn">Let's Plan <i data-lucide="arrow-right"></i></a>
+    </form>
+
+    <div class="chips">
+      <button class="chip active">Colorado</button>
+      <button class="chip">Utah</button>
+      <button class="chip">California</button>
+      <button class="chip">Alaska</button>
+      <button class="chip">Patagonia</button>
+      <button class="chip">Iceland</button>
+    </div>
+  </div>
+
+  <div class="cards">
+    <article class="card">
+      <div class="card-top">
+        <div class="card-icon"><i data-lucide="map-pin"></i></div>
+        <a href="/app" class="circle-arrow" aria-label="Open Planning App"><i data-lucide="arrow-right"></i></a>
+      </div>
+      <h3>Planning App</h3>
+      <p>Find the best locations, light forecasts, and build your perfect itinerary.</p>
+      <div class="route">
+        <svg viewBox="0 0 220 28" fill="none">
+          <path d="M4 22C40 22 40 6 76 6S112 22 148 22 184 6 216 6" stroke="var(--gold)" stroke-width="1.4" stroke-dasharray="3 5" stroke-linecap="round"/>
+          <circle cx="4" cy="22" r="3" fill="var(--gold)"/>
+          <circle cx="76" cy="6" r="3" fill="var(--gold)"/>
+          <circle cx="216" cy="6" r="3" fill="var(--gold)"/>
+        </svg>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-top">
+        <div class="card-icon"><i data-lucide="calendar"></i></div>
+        <button class="circle-arrow" aria-label="Open Calendar"><i data-lucide="arrow-right"></i></button>
+      </div>
+      <h3>Calendar of Events</h3>
+      <p>Discover workshops, meetups, photo trips and seasonal highlights around the world.</p>
+      <div class="event">
+        <div class="event-date"><span class="mon">Sep</span><span class="day">21</span></div>
+        <div class="event-thumb"></div>
+        <div class="event-info">
+          <div class="name">Fall Colors, Colorado</div>
+          <div class="meta"><i data-lucide="users"></i> 42 going</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-top">
+        <div class="card-icon"><i data-lucide="message-circle"></i></div>
+        <button class="circle-arrow" aria-label="Open Group Chat"><i data-lucide="arrow-right"></i></button>
+      </div>
+      <h3>Group Chat</h3>
+      <p>Connect with fellow photographers, share tips, and plan trips together.</p>
+      <div class="avatars">
+        <div class="avatar"><i data-lucide="user"></i></div>
+        <div class="avatar"><i data-lucide="user"></i></div>
+        <div class="avatar"><i data-lucide="user"></i></div>
+        <div class="avatar"><i data-lucide="user"></i></div>
+        <div class="avatar"><i data-lucide="user"></i></div>
+        <div class="avatar more">+999</div>
+      </div>
+    </article>
+  </div>
+
+  <div class="tagline">
+    <span class="rule"></span>
+    More Than a Trip — A Brighter Perspective
+    <span class="rule"></span>
+  </div>
+
+</div>
+
+<script>lucide.createIcons();</script>
+</body>
+</html>

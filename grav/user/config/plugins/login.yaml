@@ -1,0 +1,2 @@
+redirect_after_login: true
+route_after_login: '/app'

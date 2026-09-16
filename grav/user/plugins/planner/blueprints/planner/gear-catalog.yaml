@@ -1,0 +1,46 @@
+title: Gear Catalog
+description: A user's personal catalog of equipment they own, reusable across trips.
+type: flex-objects
+
+config:
+  admin:
+    menu:
+      list:
+        route: '/gear-catalog'
+        title: Gear Catalog
+        icon: fa-briefcase
+        authorize: ['admin.super']
+        priority: 0
+    permissions:
+      admin.gear-catalog:
+        type: crudpl
+        label: Gear Catalog
+  data:
+    object: 'Grav\Common\Flex\Types\Generic\GenericObject'
+    collection: 'Grav\Common\Flex\Types\Generic\GenericCollection'
+    index: 'Grav\Common\Flex\Types\Generic\GenericIndex'
+    storage:
+      class: 'Grav\Framework\Flex\Storage\FolderStorage'
+      options:
+        formatter:
+          class: 'Grav\Framework\File\Formatter\YamlFormatter'
+        folder: 'user-data://planner/gear-catalog'
+
+form:
+  validation: loose
+  fields:
+    owner:
+      type: text
+      label: Owner (username)
+      validate: { required: true }
+    category:
+      type: text
+      label: Category
+      validate: { required: true }
+    name:
+      type: text
+      label: Name
+      validate: { required: true }
+    notes:
+      type: text
+      label: Notes

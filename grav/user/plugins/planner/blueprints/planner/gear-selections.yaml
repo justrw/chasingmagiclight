@@ -1,0 +1,56 @@
+title: Trip Gear Selections
+description: Which gear (from a user's catalog, or ad hoc) is coming on a trip, and whether it's packed.
+type: flex-objects
+
+config:
+  admin:
+    menu:
+      list:
+        route: '/gear-selections'
+        title: Trip Gear Selections
+        icon: fa-suitcase
+        authorize: ['admin.super']
+        priority: 0
+    permissions:
+      admin.gear-selections:
+        type: crudpl
+        label: Trip Gear Selections
+  data:
+    object: 'Grav\Common\Flex\Types\Generic\GenericObject'
+    collection: 'Grav\Common\Flex\Types\Generic\GenericCollection'
+    index: 'Grav\Common\Flex\Types\Generic\GenericIndex'
+    storage:
+      class: 'Grav\Framework\Flex\Storage\FolderStorage'
+      options:
+        formatter:
+          class: 'Grav\Framework\File\Formatter\YamlFormatter'
+        folder: 'user-data://planner/gear-selections'
+
+form:
+  validation: loose
+  fields:
+    trip:
+      type: text
+      label: Trip ID
+      validate: { required: true }
+    owner:
+      type: text
+      label: Owner (username)
+      validate: { required: true }
+    visibility:
+      type: select
+      label: Visibility
+      default: private
+      options:
+        private: Private
+        shared: Shared
+    gear_item:
+      type: text
+      label: Gear catalog item ID
+    adhoc_name:
+      type: text
+      label: Ad hoc name (if not from catalog)
+    packed:
+      type: toggle
+      label: Packed
+      default: 0

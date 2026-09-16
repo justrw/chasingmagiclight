@@ -1,0 +1,53 @@
+title: Locations
+description: Shot locations pinned on a trip's map.
+type: flex-objects
+
+config:
+  admin:
+    menu:
+      list:
+        route: '/planner-locations'
+        title: Locations
+        icon: fa-map-marker
+        authorize: ['admin.super']
+        priority: 0
+    permissions:
+      admin.planner-locations:
+        type: crudpl
+        label: Locations
+  data:
+    object: 'Grav\Common\Flex\Types\Generic\GenericObject'
+    collection: 'Grav\Common\Flex\Types\Generic\GenericCollection'
+    index: 'Grav\Common\Flex\Types\Generic\GenericIndex'
+    storage:
+      class: 'Grav\Framework\Flex\Storage\FolderStorage'
+      options:
+        formatter:
+          class: 'Grav\Framework\File\Formatter\YamlFormatter'
+        folder: 'user-data://planner/locations'
+
+form:
+  validation: loose
+  fields:
+    trip:
+      type: text
+      label: Trip ID
+      validate: { required: true }
+    owner:
+      type: text
+      label: Owner (username)
+      validate: { required: true }
+    visibility:
+      type: select
+      label: Visibility
+      default: private
+      options:
+        private: Private
+        shared: Shared
+    name:
+      type: text
+      label: Name
+      validate: { required: true }
+    sub:
+      type: text
+      label: Subtitle / notes

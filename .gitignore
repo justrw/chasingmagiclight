@@ -4,6 +4,18 @@ dist/
 *.local
 .DS_Store
 
-# Grav CMS install (~6.5k files: core, vendor, cache, plugins). Not
-# versioned here — see CLAUDE.md for the /var/www/cml layout.
-/grav/
+# Grav CMS install — see CLAUDE.md for the /var/www/cml layout.
+# Core/vendor/cache: replaced on update or regenerated, never edit directly.
+/grav/system/
+/grav/vendor/
+/grav/**/vendor/
+/grav/cache/
+/grav/logs/
+/grav/tmp/
+/grav/backup/
+/grav/images/
+/grav/assets/
+# Runtime user-generated content and secrets — not source.
+/grav/user/data/
+/grav/user/accounts/
+/grav/**/*-private.php

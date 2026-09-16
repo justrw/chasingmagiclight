@@ -1,0 +1,54 @@
+title: Trip To-Dos
+description: Packing / prep checklist items for a trip.
+type: flex-objects
+
+config:
+  admin:
+    menu:
+      list:
+        route: '/planner-todos'
+        title: Trip To-Dos
+        icon: fa-check-square
+        authorize: ['admin.super']
+        priority: 0
+    permissions:
+      admin.planner-todos:
+        type: crudpl
+        label: Trip To-Dos
+  data:
+    object: 'Grav\Common\Flex\Types\Generic\GenericObject'
+    collection: 'Grav\Common\Flex\Types\Generic\GenericCollection'
+    index: 'Grav\Common\Flex\Types\Generic\GenericIndex'
+    storage:
+      class: 'Grav\Framework\Flex\Storage\FolderStorage'
+      options:
+        formatter:
+          class: 'Grav\Framework\File\Formatter\YamlFormatter'
+        folder: 'user-data://planner/todos'
+
+form:
+  validation: loose
+  fields:
+    trip:
+      type: text
+      label: Trip ID
+      validate: { required: true }
+    owner:
+      type: text
+      label: Owner (username)
+      validate: { required: true }
+    visibility:
+      type: select
+      label: Visibility
+      default: private
+      options:
+        private: Private
+        shared: Shared
+    label:
+      type: text
+      label: Label
+      validate: { required: true }
+    checked:
+      type: toggle
+      label: Checked
+      default: 0

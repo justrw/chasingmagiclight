@@ -1,0 +1,12 @@
+enabled: true
+
+# Child theme of quark2: our own templates/assets take priority, and
+# anything we don't override (partials, blog/typography templates, css,
+# js, fonts, Twig helpers registered by quark2.php) falls back to quark2.
+# This is what lets us avoid ever editing user/themes/quark2 in place.
+streams:
+  schemes:
+    theme:
+      paths:
+        - user://themes/cml
+        - user://themes/quark2

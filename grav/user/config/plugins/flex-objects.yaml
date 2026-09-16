@@ -1,0 +1,11 @@
+directories:
+  - 'blueprints://flex-objects/pages.yaml'
+  - 'blueprints://flex-objects/user-accounts.yaml'
+  - 'blueprints://flex-objects/user-groups.yaml'
+  - 'blueprints://planner/trips.yaml'
+  - 'blueprints://planner/events.yaml'
+  - 'blueprints://planner/locations.yaml'
+  - 'blueprints://planner/shots.yaml'
+  - 'blueprints://planner/todos.yaml'
+  - 'blueprints://planner/gear-catalog.yaml'
+  - 'blueprints://planner/gear-selections.yaml'

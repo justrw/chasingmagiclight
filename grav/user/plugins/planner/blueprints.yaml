@@ -1,0 +1,24 @@
+name: Planner
+type: plugin
+version: 0.1.0
+description: Backend data + JSON API for the Trip Designer app (/app) — trips, calendar events, locations, shot lists, to-dos, and personal gear catalogs, each scoped per-user with private/shared visibility.
+icon: plug
+author:
+  name: Chasing Magic Light
+homepage: https://github.com
+keywords: api, planner, flex
+license: MIT
+
+form:
+  validation: loose
+  fields:
+    enabled:
+      type: toggle
+      label: Plugin Status
+      highlight: 1
+      default: 1
+      options:
+        1: Enabled
+        0: Disabled
+      validate:
+        type: bool

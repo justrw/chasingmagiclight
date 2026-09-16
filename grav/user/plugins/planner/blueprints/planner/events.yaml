@@ -1,0 +1,74 @@
+title: Calendar Events
+description: Trip timeline events (shoots, travel days, multi-day stays).
+type: flex-objects
+
+config:
+  admin:
+    menu:
+      list:
+        route: '/planner-events'
+        title: Calendar Events
+        icon: fa-calendar
+        authorize: ['admin.super']
+        priority: 0
+    permissions:
+      admin.planner-events:
+        type: crudpl
+        label: Calendar Events
+  data:
+    object: 'Grav\Common\Flex\Types\Generic\GenericObject'
+    collection: 'Grav\Common\Flex\Types\Generic\GenericCollection'
+    index: 'Grav\Common\Flex\Types\Generic\GenericIndex'
+    storage:
+      class: 'Grav\Framework\Flex\Storage\FolderStorage'
+      options:
+        formatter:
+          class: 'Grav\Framework\File\Formatter\YamlFormatter'
+        folder: 'user-data://planner/events'
+
+form:
+  validation: loose
+  fields:
+    trip:
+      type: text
+      label: Trip ID
+      validate: { required: true }
+    owner:
+      type: text
+      label: Owner (username)
+      validate: { required: true }
+    visibility:
+      type: select
+      label: Visibility
+      default: private
+      options:
+        private: Private
+        shared: Shared
+    title:
+      type: text
+      label: Title
+      validate: { required: true }
+    type:
+      type: select
+      label: Type
+      default: trip
+      options:
+        trip: Multi-day Trip
+        shoot: Photo Shoot
+        travel: Travel Day
+    start:
+      type: text
+      label: Start
+      validate: { required: true }
+    end:
+      type: text
+      label: End
+    location:
+      type: text
+      label: Location
+    notes:
+      type: textarea
+      label: Notes
+    color:
+      type: text
+      label: Color

@@ -18,6 +18,7 @@ async function request(path, options = {}) {
 
 export const api = {
   me: () => request('/me'),
+  logout: () => request('/logout', { method: 'POST' }),
 
   listTrips: () => request('/trips'),
   createTrip: (data) => request('/trips', { method: 'POST', body: JSON.stringify(data) }),
